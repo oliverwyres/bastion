@@ -97,7 +97,7 @@ node dist/cli.js scan -- node fixtures/clean-server/server.js
 
 ## Registry
 
-[oliverwyres.github.io/bastion/registry.html](https://oliverwyres.github.io/bastion/registry.html) lists MCP servers that have actually been scanned, with the real result — not a self-reported badge. See [`registry/README.md`](registry/README.md) to get your own server listed.
+[bastionmcp.github.io/bastion/registry.html](https://bastionmcp.github.io/bastion/registry.html) lists MCP servers that have actually been scanned, with the real result — not a self-reported badge. See [`registry/README.md`](registry/README.md) to get your own server listed.
 
 ## Roadmap ideas
 

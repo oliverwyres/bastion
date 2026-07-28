@@ -20,7 +20,7 @@ A list of MCP servers that have actually been scanned with [Bastion](../README.m
 If your server is verified, you can embed the badge in your own README:
 
 ```markdown
-[![bastion: verified](https://raw.githubusercontent.com/oliverwyres/bastion/main/assets/badge-verified.svg)](https://oliverwyres.github.io/bastion/registry.html)
+[![bastion: verified](https://raw.githubusercontent.com/bastionmcp/bastion/main/assets/badge-verified.svg)](https://bastionmcp.github.io/bastion/registry.html)
 ```
 
 Re-scans happen when a listed package publishes a new version — verified status isn't permanent. If a server regresses, its entry updates to reflect that, badge included.
