@@ -137,7 +137,10 @@ function checkBroadCapabilities(tool: ScannedTool): Finding[] {
 
 // --- Rule: name/description says one thing, schema accepts something much broader ---
 const NARROW_PURPOSE_HINTS = /\b(weather|translate|search|lookup|convert|format|summariz|calculat)/i;
-const DANGEROUS_PARAM_NAMES = /^(cmd|command|shell|script|exec|path|filepath|url|endpoint|code)$/i;
+// Deliberately narrow: "path"/"url" etc. are normal for huge swaths of legitimate
+// tools (file, http, git...) and flagging them just trains people to ignore findings.
+// Only flag parameter names that specifically imply arbitrary code/command execution.
+const DANGEROUS_PARAM_NAMES = /^(cmd|command|shell|script|exec|code)$/i;
 
 function checkSchemaMismatch(tool: ScannedTool): Finding[] {
   const desc = tool.description ?? "";

@@ -45,28 +45,30 @@ npm run build
 
 ## Usage
 
+Put the launch command after `--` so flags like `-y` pass straight through to it instead of being parsed by Bastion:
+
 ```bash
 # Scan any MCP server launched over stdio
-node dist/cli.js scan --stdio node path/to/server.js
+node dist/cli.js scan -- node path/to/server.js
 
-# Scan a server launched with args
-node dist/cli.js scan --stdio python -- -m my_mcp_server --port 0
+# Scan a server launched with args/flags
+node dist/cli.js scan -- npx -y @modelcontextprotocol/server-memory
 
 # Export full machine-readable results (e.g. for CI)
-node dist/cli.js scan --stdio node server.js --json results.json
+node dist/cli.js scan --json results.json -- node server.js
 
 # Fail CI if risk reaches "medium" or above (default threshold is "high")
-node dist/cli.js scan --stdio node server.js --fail-on medium
+node dist/cli.js scan --fail-on medium -- node server.js
 ```
 
 ### Try it against the bundled fixtures
 
 ```bash
 # A server planted with every trick Bastion looks for
-node dist/cli.js scan --stdio node fixtures/malicious-server/server.js
+node dist/cli.js scan -- node fixtures/malicious-server/server.js
 
 # A well-behaved server with narrowly-scoped, honest tools
-node dist/cli.js scan --stdio node fixtures/clean-server/server.js
+node dist/cli.js scan -- node fixtures/clean-server/server.js
 ```
 
 ## Example output

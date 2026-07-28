@@ -13,12 +13,12 @@ program
 
 program
   .command("scan")
-  .description("Scan an MCP server by launching it over stdio")
-  .requiredOption("--stdio <command...>", "command (and args) used to launch the MCP server, e.g. --stdio node server.js")
+  .description("Scan an MCP server by launching it over stdio. Put the launch command after --, e.g. bastion scan -- npx -y @modelcontextprotocol/server-memory")
+  .argument("<command...>", "command (and args) used to launch the MCP server")
   .option("--json <path>", "also write full results as JSON to this path")
   .option("--fail-on <level>", "exit with code 1 if risk reaches this level or higher (low|medium|high|critical)", "high")
-  .action(async (opts) => {
-    const [command, ...args] = opts.stdio as string[];
+  .action(async (commandParts: string[], opts) => {
+    const [command, ...args] = commandParts;
     try {
       const result = await scanServer({ command, args });
       printReport(result);
