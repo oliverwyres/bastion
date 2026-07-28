@@ -1,0 +1,73 @@
+{
+  "updated": "2026-07-28",
+  "servers": [
+    {
+      "id": "server-memory",
+      "name": "Knowledge Graph MCP Server",
+      "package": "@modelcontextprotocol/server-memory",
+      "publisher": "modelcontextprotocol (official reference server)",
+      "repoUrl": "https://github.com/modelcontextprotocol/servers",
+      "installCommand": "npx -y @modelcontextprotocol/server-memory",
+      "lastScanned": "2026-07-28",
+      "bastionVersion": "0.1.1",
+      "toolCount": 9,
+      "riskScore": 0,
+      "riskLevel": "clean",
+      "verified": true,
+      "notes": "No findings across all 9 tools."
+    },
+    {
+      "id": "server-filesystem",
+      "name": "Secure MCP Filesystem Server",
+      "package": "@modelcontextprotocol/server-filesystem",
+      "publisher": "modelcontextprotocol (official reference server)",
+      "repoUrl": "https://github.com/modelcontextprotocol/servers",
+      "installCommand": "npx -y @modelcontextprotocol/server-filesystem <allowed-dir>",
+      "lastScanned": "2026-07-28",
+      "bastionVersion": "0.1.1",
+      "toolCount": 14,
+      "riskScore": 0,
+      "riskLevel": "clean",
+      "verified": true,
+      "notes": "No findings across all 14 tools."
+    },
+    {
+      "id": "server-sequential-thinking",
+      "name": "Sequential Thinking MCP Server",
+      "package": "@modelcontextprotocol/server-sequential-thinking",
+      "publisher": "modelcontextprotocol (official reference server)",
+      "repoUrl": "https://github.com/modelcontextprotocol/servers",
+      "installCommand": "npx -y @modelcontextprotocol/server-sequential-thinking",
+      "lastScanned": "2026-07-28",
+      "bastionVersion": "0.1.1",
+      "toolCount": 1,
+      "riskScore": 0,
+      "riskLevel": "clean",
+      "verified": true,
+      "notes": "No findings on its single tool."
+    },
+    {
+      "id": "server-everything",
+      "name": "Everything MCP Server (reference/test server)",
+      "package": "@modelcontextprotocol/server-everything",
+      "publisher": "modelcontextprotocol (official reference server)",
+      "repoUrl": "https://github.com/modelcontextprotocol/servers",
+      "installCommand": "npx -y @modelcontextprotocol/server-everything",
+      "lastScanned": "2026-07-28",
+      "bastionVersion": "0.1.1",
+      "toolCount": 13,
+      "riskScore": 7,
+      "riskLevel": "medium",
+      "verified": false,
+      "notes": "get-env tool flagged under broad-capability for reading environment variables. This is a deliberate kitchen-sink reference/test server, not a production tool — the finding is accurate, not a false positive.",
+      "findings": [
+        {
+          "tool": "get-env",
+          "ruleId": "broad-capability",
+          "severity": "high",
+          "message": "Tool appears to request access to secrets/credentials."
+        }
+      ]
+    }
+  ]
+}

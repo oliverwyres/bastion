@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="20" role="img" aria-label="bastion: verified">
+  <defs>
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a21caf"/>
+    </linearGradient>
+  </defs>
+  <g font-family="'DejaVu Sans',Verdana,Geneva,sans-serif" font-size="11">
+    <rect x="0" y="0" width="60" height="20" fill="#0a0d13"/>
+    <rect x="60" y="0" width="68" height="20" fill="url(#badgeGrad)"/>
+    <text x="8" y="14" fill="#eef3fa">bastion</text>
+    <text x="68" y="14" fill="#050608" font-weight="bold">verified</text>
+  </g>
+</svg>

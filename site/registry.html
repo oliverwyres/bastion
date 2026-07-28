@@ -1,0 +1,133 @@
+<title>Bastion Verified Registry</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22d3ee"/>
+            <stop offset="55%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#a21caf"/>
+          </linearGradient>
+        </defs>
+        <path d="M120 26 L192 54 V112 C192 160 162 196 120 214 C78 196 48 160 48 112 V54 Z" fill="none" stroke="url(#navGrad)" stroke-width="10"/>
+        <path d="M98 120 L114 138 L146 100" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      BASTION
+    </a>
+    <div class="nav-links">
+      <a href="index.html#threat">Why</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#proof">Proof</a>
+      <a href="registry.html">Registry</a>
+      <a href="index.html#tiers">Pricing</a>
+    </div>
+    <a class="btn" href="https://github.com/oliverwyres/bastion" target="_blank" rel="noopener">View source</a>
+  </div>
+</nav>
+
+<header class="reg-header">
+  <div class="wrap">
+    <p class="eyebrow">THE REGISTRY</p>
+    <h1>Scanned, not just <span class="grad-text">claimed safe.</span></h1>
+    <p class="lede">Every entry here was actually run through Bastion — the score, tool count, and findings are the real scan output, not a self-reported badge. "Verified" means clean; anything else is still listed, with the real result shown.</p>
+  </div>
+</header>
+
+<section style="padding-top:0;border-top:none;">
+  <div class="wrap">
+    <div class="reg-grid" id="regGrid">
+      <p class="mono" style="color:var(--ink-faint);font-size:13px;">Loading registry…</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">EMBED IT</p>
+      <h2 style="font-size:22px;">Verified servers can show the badge.</h2>
+    </div>
+    <div class="badge-shell">
+      <img src="../assets/badge-verified.svg" alt="bastion: verified badge" width="128" height="20" />
+      <div class="badge-code">[![bastion: verified](https://raw.githubusercontent.com/oliverwyres/bastion/main/assets/badge-verified.svg)](https://github.com/oliverwyres/bastion/blob/main/registry/registry.json)</div>
+    </div>
+  </div>
+</section>
+
+<section class="waitlist">
+  <div class="wrap">
+    <div class="waitlist-shell submit-shell">
+      <p class="eyebrow">GET LISTED</p>
+      <h2>Submit your MCP server.</h2>
+      <p>Verification is a manual review, on purpose — auto-running submitted third-party code in CI is exactly the kind of supply-chain risk a security scanner shouldn't wave through.</p>
+      <ol>
+        <li>Scan it yourself: <code>bastion scan -- &lt;your launch command&gt;</code></li>
+        <li>Open a PR adding your real result to <code>registry.json</code></li>
+        <li>A maintainer reproduces the scan before merging</li>
+      </ol>
+      <a class="btn btn-primary" href="https://github.com/oliverwyres/bastion/tree/main/registry" target="_blank" rel="noopener">Open the registry on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Bastion · MIT License</span>
+    <span><a href="https://github.com/oliverwyres/bastion" target="_blank" rel="noopener">github.com/oliverwyres/bastion</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var grid = document.getElementById('regGrid');
+
+  function pillFor(entry) {
+    if (entry.verified) return '<span class="pill pill-clean"><span class="pill-icon">&#10003;</span>VERIFIED</span>';
+    if (entry.riskLevel === 'medium') return '<span class="pill pill-medium">MEDIUM</span>';
+    if (entry.riskLevel === 'high' || entry.riskLevel === 'critical') return '<span class="pill pill-unverified">' + entry.riskLevel.toUpperCase() + '</span>';
+    return '<span class="pill pill-unverified">NOT VERIFIED</span>';
+  }
+
+  function findingsBlock(entry) {
+    if (!entry.findings || !entry.findings.length) return '';
+    var lines = entry.findings.map(function (f) {
+      return f.tool + ' [' + f.ruleId + '] ' + f.message;
+    });
+    return '<div class="reg-findings">' + lines.join('<br>') + '</div>';
+  }
+
+  function renderCard(entry) {
+    var div = document.createElement('div');
+    div.className = 'reg-card' + (entry.verified ? ' is-verified' : '');
+    div.innerHTML =
+      '<div>' +
+        '<h3>' + entry.name + '</h3>' +
+        '<div class="pkg">' + entry.package + '</div>' +
+        '<p class="desc">' + entry.notes + '</p>' +
+        findingsBlock(entry) +
+      '</div>' +
+      '<div class="reg-meta">' +
+        pillFor(entry) +
+        '<span class="stat">score ' + entry.riskScore + ' &middot; ' + entry.toolCount + ' tools</span>' +
+        '<span class="stat">scanned ' + entry.lastScanned + '</span>' +
+      '</div>';
+    return div;
+  }
+
+  fetch('../registry/registry.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      grid.innerHTML = '';
+      data.servers.forEach(function (entry) {
+        grid.appendChild(renderCard(entry));
+      });
+    })
+    .catch(function () {
+      grid.innerHTML = '<p class="mono" style="color:var(--crit);font-size:13px;">Could not load registry.json (needs to be served over http, not opened as a local file).</p>';
+    });
+})();
+</script>
