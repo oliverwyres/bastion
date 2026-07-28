@@ -52,8 +52,8 @@
       <h2 style="font-size:22px;">Verified servers can show the badge.</h2>
     </div>
     <div class="badge-shell">
-      <img src="../assets/badge-verified.svg" alt="bastion: verified badge" width="128" height="20" />
-      <div class="badge-code">[![bastion: verified](https://raw.githubusercontent.com/oliverwyres/bastion/main/assets/badge-verified.svg)](https://github.com/oliverwyres/bastion/blob/main/registry/registry.json)</div>
+      <img src="https://raw.githubusercontent.com/oliverwyres/bastion/main/assets/badge-verified.svg" alt="bastion: verified badge" width="128" height="20" />
+      <div class="badge-code">[![bastion: verified](https://raw.githubusercontent.com/oliverwyres/bastion/main/assets/badge-verified.svg)](https://oliverwyres.github.io/bastion/registry.html)</div>
     </div>
   </div>
 </section>
@@ -118,7 +118,7 @@
     return div;
   }
 
-  fetch('../registry/registry.json')
+  fetch('./registry.json')
     .then(function (r) { return r.json(); })
     .then(function (data) {
       grid.innerHTML = '';

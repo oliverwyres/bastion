@@ -95,10 +95,13 @@ node dist/cli.js scan -- node fixtures/clean-server/server.js
 - **Heuristic, not proof.** Every finding is a signal for human review, not a verdict. False positives are expected and the report says so explicitly.
 - **CI-friendly.** `--json` for machine-readable output, `--fail-on` for a hard gate before an MCP server gets added to a team's approved list.
 
+## Registry
+
+[oliverwyres.github.io/bastion/registry.html](https://oliverwyres.github.io/bastion/registry.html) lists MCP servers that have actually been scanned, with the real result — not a self-reported badge. See [`registry/README.md`](registry/README.md) to get your own server listed.
+
 ## Roadmap ideas
 
 - SSE/HTTP transport support (currently stdio only)
-- A community-maintained ruleset / allowlist registry for known-good MCP servers
 - Diff mode: alert when a previously-scanned server's tool definitions change
 - VS Code / Claude Desktop extension surfacing scan results before install
 
