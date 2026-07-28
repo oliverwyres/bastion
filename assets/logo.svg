@@ -1,0 +1,38 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bastionGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a21caf"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="240" height="240" rx="48" fill="#0b0e14"/>
+
+  <!-- shield -->
+  <path d="M120 26 L192 54 V112 C192 160 162 196 120 214 C78 196 48 160 48 112 V54 Z"
+        fill="url(#bastionGrad)" opacity="0.14"/>
+  <path d="M120 26 L192 54 V112 C192 160 162 196 120 214 C78 196 48 160 48 112 V54 Z"
+        fill="none" stroke="url(#bastionGrad)" stroke-width="4" filter="url(#glow)"/>
+
+  <!-- inner circuit/scan mark -->
+  <path d="M120 66 L162 84 V114 C162 144 144 166 120 178 C96 166 78 144 78 114 V84 Z"
+        fill="none" stroke="url(#bastionGrad)" stroke-width="3" opacity="0.55"/>
+
+  <!-- checkmark / scan pulse -->
+  <path d="M98 120 L114 138 L146 100" fill="none" stroke="#e6f9ff" stroke-width="8"
+        stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <!-- corner scan ticks -->
+  <path d="M60 60 L60 44 L76 44" fill="none" stroke="url(#bastionGrad)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M180 60 L180 44 L164 44" fill="none" stroke="url(#bastionGrad)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 180 L60 196 L76 196" fill="none" stroke="url(#bastionGrad)" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  <path d="M180 180 L180 196 L164 196" fill="none" stroke="url(#bastionGrad)" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+</svg>

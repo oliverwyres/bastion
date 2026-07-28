@@ -1,0 +1,36 @@
+{
+  "name": "bastion-mcp",
+  "version": "0.1.0",
+  "description": "Security scanner for MCP servers — catches prompt injection, over-broad permissions, and exfiltration risks before you install a tool into your agent.",
+  "type": "module",
+  "bin": {
+    "bastion": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "scan": "node dist/cli.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "scanner",
+    "ai-agents",
+    "prompt-injection"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "@types/node": "^20.14.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

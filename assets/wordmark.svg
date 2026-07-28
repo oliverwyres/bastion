@@ -1,0 +1,18 @@
+<svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wm" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a21caf"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="160" fill="#0b0e14"/>
+  <g transform="translate(24,20) scale(0.5)">
+    <path d="M120 26 L192 54 V112 C192 160 162 196 120 214 C78 196 48 160 48 112 V54 Z"
+          fill="none" stroke="url(#wm)" stroke-width="6"/>
+    <path d="M98 120 L114 138 L146 100" fill="none" stroke="#e6f9ff" stroke-width="12"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="150" y="98" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="64" fill="#f5f7fa" letter-spacing="1">BASTION</text>
+  <text x="152" y="126" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="20" fill="url(#wm)" letter-spacing="3">MCP SECURITY SCANNER</text>
+</svg>
