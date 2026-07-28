@@ -1,6 +1,6 @@
 # Bastion Verified Registry
 
-A list of MCP servers that have actually been scanned with [Bastion](../README.md), not just claimed safe by their author. `registry.json` is the source of truth; [`../site/registry.html`](../site/registry.html) renders it.
+A list of MCP servers that have actually been scanned with [Bastion](../README.md), not just claimed safe by their author. `registry.json` is the source of truth; [`../docs/registry.html`](../docs/registry.html) renders it.
 
 **"Verified" means:** the server scored `clean` on its most recent scan — zero findings across every tool. Anything else is still listed, with the real result shown, because a partial or honest "medium" entry is more useful than silence.
 

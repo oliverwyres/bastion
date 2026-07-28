@@ -15,7 +15,7 @@ const mime = {
 
 http
   .createServer((req, res) => {
-    const url = req.url === "/" ? "/site/index.html" : req.url.split("?")[0];
+    const url = req.url === "/" ? "/docs/index.html" : req.url.split("?")[0];
     const file = path.join(root, url);
     if (!file.startsWith(root)) {
       res.writeHead(403);
